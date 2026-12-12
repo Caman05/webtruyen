@@ -7,7 +7,6 @@ import { CrescentMoonMark } from './GothicOrnaments';
 const NAV_ITEMS = [
   { to: '/', label: 'Trang chủ', end: true },
   { to: '/explore', label: 'Khám phá', end: false },
-  { to: '/categories', label: 'Thể loại', end: false },
   { to: '/rankings', label: 'Xếp hạng', end: false },
   { to: '/library', label: 'Tủ sách', end: false },
   { to: '/history', label: 'Lịch sử', end: false },

@@ -156,3 +156,96 @@ export async function convertImageToWebP(
     img.src = objectUrl;
   });
 }
+
+export function isValidExternalUrl(url: string | null | undefined): boolean {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+const DISALLOWED_AUDIO_HOSTS = [
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'youtu.be',
+  'spotify.com',
+  'open.spotify.com',
+  'tiktok.com',
+  'www.tiktok.com',
+  'vimeo.com',
+  'www.vimeo.com',
+  'facebook.com',
+  'www.facebook.com',
+  'fb.watch',
+  'instagram.com',
+  'www.instagram.com',
+  'music.apple.com',
+  'zingmp3.vn',
+  'nhaccuatui.com',
+];
+
+const DIRECT_AUDIO_EXT_RE = /\.(mp3|m4a|ogg|oga|wav|aac|flac|opus|webm)(\?.*)?$/i;
+
+/**
+ * Validates that a URL points directly to a playable audio resource rather than
+ * a web share/video page (YouTube, Spotify, Drive preview, etc.).
+ */
+export function validateDirectAudioUrl(rawUrl: string): { valid: boolean; reason?: string } {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) {
+    return { valid: false, reason: 'Vui lòng tải lên file audio hoặc nhập URL audio trực tiếp.' };
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return { valid: false, reason: 'URL audio không đúng định dạng.' };
+  }
+
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return { valid: false, reason: 'URL audio phải bắt đầu bằng https:// hoặc http://.' };
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  if (DISALLOWED_AUDIO_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) {
+    return {
+      valid: false,
+      reason:
+        'Không hỗ trợ trang web video/chia sẻ (YouTube, Spotify, TikTok...). Vui lòng dùng file MP3/OGG/WAV trực tiếp hoặc tải file lên Supabase Storage.',
+    };
+  }
+
+  if (host === 'drive.google.com' || (host.endsWith('dropbox.com') && !parsed.search.includes('raw=1'))) {
+    return {
+      valid: false,
+      reason: 'Liên kết chia sẻ trang web không phải file audio trực tiếp. Hãy tải file MP3 lên Supabase Storage.',
+    };
+  }
+
+  const isSupabaseAudioStorage = parsed.pathname.includes('/storage/v1/object/public/audio/');
+  const hasAudioExt = DIRECT_AUDIO_EXT_RE.test(parsed.pathname);
+
+  if (!isSupabaseAudioStorage && !hasAudioExt) {
+    return {
+      valid: false,
+      reason:
+        'URL phải trỏ trực tiếp tới tệp âm thanh (.mp3, .m4a, .ogg, .wav, .aac, .webm) hoặc file trong Supabase Storage.',
+    };
+  }
+
+  return { valid: true };
+}
+
+export function formatAudioTime(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+  const total = Math.floor(seconds);
+  const mins = Math.floor(total / 60);
+  const secs = total % 60;
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
+

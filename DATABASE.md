@@ -1,6 +1,6 @@
 # Kiến Trúc Cơ Sở Dữ Liệu — MIDNIGHT Personal Fiction Library
 
-Cơ sở dữ liệu sử dụng **Supabase PostgreSQL** với **14 bảng công khai** (`public.*`), **1 bảng cấu hình chủ sở hữu nội bộ** (`private.owner_config`), hệ thống **Row Level Security (RLS)** bắt buộc trên toàn bộ bảng, cùng các trigger và hàm RPC đảm bảo toàn vẹn dữ liệu.
+Cơ sở dữ liệu sử dụng **Supabase PostgreSQL** với **17 bảng công khai** (`public.*`), **1 bảng cấu hình chủ sở hữu nội bộ** (`private.owner_config`), hệ thống **Row Level Security (RLS)** bắt buộc trên toàn bộ bảng, cùng các trigger và hàm RPC đảm bảo toàn vẹn dữ liệu.
 
 ---
 
@@ -13,7 +13,7 @@ Cơ sở dữ liệu sử dụng **Supabase PostgreSQL** với **14 bảng công
 
 ---
 
-## 2. Chi Tiết 14 Bảng Dữ Liệu (`public.*`)
+## 2. Chi Tiết 17 Bảng Dữ Liệu (`public.*`)
 
 ### 1. `profiles`
 Lưu hồ sơ công khai và vai trò của người dùng (tự động tạo bởi trigger `on_auth_user_created`).
@@ -73,6 +73,15 @@ Lưu lượt thích bình luận (`UNIQUE (user_id, comment_id)`); tự động 
 ### 14. `notifications`
 Thông báo cho độc giả (`new_chapter`, `comment_reply`, `system`, `moderation`) kèm trạng thái `is_read`.
 
+### 15. `site_profile` *(Migration 004)*
+Hồ sơ trang chủ cá nhân duy nhất (`id = 1 CHECK (id = 1)`): `display_name`, `tagline`, `bio`, `avatar_url`, `cover_url`, `status_text`, `quote`, `badges` (`text[]`), `interests` (`text[]`), `favorite_genres` (`text[]`), `little_world_intro`, `currently_into` (`jsonb`), `updated_at`.
+
+### 16. `social_links` *(Migration 004)*
+Liên kết mạng xã hội do chủ sở hữu quản lý (Facebook, Discord, Instagram, Threads, X, TikTok, YouTube, Spotify, Website): `id`, `platform`, `label`, `url`, `icon`, `sort_order`, `is_active`, `created_at`, `updated_at`.
+
+### 17. `music_tracks` *(Migration 004)*
+Danh sách nhạc của trình phát **Midnight Radio**: `id`, `title`, `artist`, `audio_url`, `cover_url`, `duration_seconds`, `sort_order`, `is_active`, `created_at`, `updated_at`.
+
 ---
 
 ## 3. Ma Trận Phân Quyền Row Level Security (RLS)
@@ -90,6 +99,8 @@ Thông báo cho độc giả (`new_chapter`, `comment_reply`, `system`, `moderat
 | `notifications` | Không truy cập | Xem & đánh dấu đã đọc của chính mình | Xem & gửi thông báo hệ thống |
 | Storage `covers` | Xem công khai | Xem công khai | Chỉ OWNER được upload / sửa / xóa |
 | Storage `avatars` | Xem công khai | Chỉ ghi trong thư mục `{auth.uid()}/` | Ghi trong thư mục `{auth.uid()}/` |
+| `site_profile`, `social_links`, `music_tracks` | Đọc dữ liệu công khai (`is_active = true`) | Đọc dữ liệu công khai (`is_active = true`) | Toàn quyền tạo, sửa, sắp xếp, xóa |
+| Storage `site_assets`, `audio` | Xem / phát công khai | Xem / phát công khai | Chỉ OWNER được upload / sửa / xóa |
 
 ---
 

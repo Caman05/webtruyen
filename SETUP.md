@@ -13,13 +13,14 @@ Tài liệu này hướng dẫn từng bước triển khai **MIDNIGHT** hoàn t
 │   └── migrations/
 │       ├── 001_initial_schema.sql      # 14 bảng dữ liệu, khóa ngoại, index, trigger
 │       ├── 002_rls_and_functions.sql   # Row Level Security (RLS), is_owner(), RPC
-│       └── 003_storage_and_seed.sql    # Storage buckets (covers, avatars) & dữ liệu thể loại mẫu
+│       ├── 003_storage_and_seed.sql    # Storage buckets (covers, avatars) & dữ liệu thể loại mẫu
+│       └── 004_site_profile_and_music.sql # Hồ sơ Website, Social Links, Midnight Radio & buckets site_assets/audio
 ├── src/
-│   ├── components/                     # Giao diện dùng chung, CommentSection, AdminChapterEditor
-│   ├── contexts/                       # AuthContext (Supabase Auth + is_owner), ToastContext
-│   ├── lib/                            # supabase.ts, utils.ts (WebP converter, slugify)
-│   ├── pages/                          # Home, Explore, Categories, Rankings, BookDetail, Reading, Library, History, Auth, Account, Admin
-│   ├── services/                       # libraryService.ts (toàn bộ truy vấn & ghi Supabase)
+│   ├── components/                     # Giao diện dùng chung, MidnightRadioPlayer, Admin managers
+│   ├── contexts/                       # AuthContext, ToastContext, MusicPlayerContext
+│   ├── lib/                            # supabase.ts, utils.ts (WebP converter, slugify, audio URL validator)
+│   ├── pages/                          # Home, Explore, Rankings, BookDetail, Reading, Library, History, Auth, Account, Admin
+│   ├── services/                       # libraryService.ts, personalSiteService.ts
 │   └── types/                          # database.ts
 ├── .env.example                        # Mẫu biến môi trường frontend
 ├── DATABASE.md                         # Mô tả chi tiết kiến trúc cơ sở dữ liệu & RLS
@@ -43,15 +44,18 @@ Tài liệu này hướng dẫn từng bước triển khai **MIDNIGHT** hoàn t
 
 ## 3. Chạy SQL Migrations & Tạo Storage Buckets
 
-Mở **SQL Editor** trong Supabase Dashboard, tạo truy vấn mới và chạy **tuần tự** 3 tệp sau:
+Mở **SQL Editor** trong Supabase Dashboard, tạo truy vấn mới và chạy **tuần tự** 4 tệp sau:
 
 1. Sao chép toàn bộ nội dung tệp `supabase/migrations/001_initial_schema.sql` → nhấn **Run**.
 2. Sao chép toàn bộ nội dung tệp `supabase/migrations/002_rls_and_functions.sql` → nhấn **Run**.
 3. Sao chép toàn bộ nội dung tệp `supabase/migrations/003_storage_and_seed.sql` → nhấn **Run**.
+4. Sao chép toàn bộ nội dung tệp `supabase/migrations/004_site_profile_and_music.sql` → nhấn **Run**.
 
-Sau khi chạy xong migration `003`, kiểm tra mục **Storage**:
+Sau khi chạy xong các migrations, kiểm tra mục **Storage**:
 - Bucket `covers` (Public, giới hạn 5MB, chỉ OWNER được phép upload/sửa/xóa).
 - Bucket `avatars` (Public, giới hạn 2MB, mỗi người dùng chỉ được upload vào thư mục `{user_id}/`).
+- Bucket `site_assets` (Public, giới hạn 5MB, chỉ OWNER được phép upload/sửa/xóa avatar & ảnh bìa trang chủ).
+- Bucket `audio` (Public, giới hạn 15MB, chỉ OWNER được phép upload/sửa/xóa tệp nhạc Midnight Radio).
 
 ---
 

@@ -1,12 +1,13 @@
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { ToastProvider } from './contexts/ToastContext';
+import { MusicPlayerProvider, useMusicPlayer } from './contexts/MusicPlayerContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { SetupNoticeBanner } from './components/SetupNoticeBanner';
+import { MidnightRadioPlayer } from './components/MidnightRadioPlayer';
 import { HomePage } from './pages/HomePage';
 import { ExplorePage } from './pages/ExplorePage';
-import { CategoriesPage } from './pages/CategoriesPage';
 import { RankingsPage } from './pages/RankingsPage';
 import { BookDetailPage } from './pages/BookDetailPage';
 import { ReadingPage } from './pages/ReadingPage';
@@ -38,17 +39,17 @@ function NotFoundPage() {
 
 function AppShell() {
   const location = useLocation();
+  const { isCollapsed } = useMusicPlayer();
   const isReadingRoute = location.pathname.startsWith('/read/');
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className={`flex min-h-screen flex-col ${!isReadingRoute && !isCollapsed ? 'pb-24' : ''}`}>
       {!isReadingRoute && <SetupNoticeBanner />}
       {!isReadingRoute && <Navbar />}
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/explore" element={<ExplorePage />} />
-          <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/rankings" element={<RankingsPage />} />
           <Route path="/book/:slug" element={<BookDetailPage />} />
           <Route path="/read/:slug/:chapterNum" element={<ReadingPage />} />
@@ -61,6 +62,7 @@ function AppShell() {
         </Routes>
       </main>
       {!isReadingRoute && <Footer />}
+      <MidnightRadioPlayer />
     </div>
   );
 }
@@ -70,7 +72,9 @@ export default function App() {
     <BrowserRouter>
       <ToastProvider>
         <AuthProvider>
-          <AppShell />
+          <MusicPlayerProvider>
+            <AppShell />
+          </MusicPlayerProvider>
         </AuthProvider>
       </ToastProvider>
     </BrowserRouter>

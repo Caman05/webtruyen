@@ -189,3 +189,72 @@ export interface AdminDashboardStats {
   reported_comments: number;
   total_favorites: number;
 }
+
+export interface CurrentlyIntoItem {
+  category: string;
+  title: string;
+  note: string;
+}
+
+export interface SiteProfile {
+  id: number;
+  display_name: string;
+  nickname: string;
+  avatar_url: string | null;
+  avatar_storage_path: string | null;
+  cover_url: string | null;
+  cover_storage_path: string | null;
+  tagline: string;
+  hero_heading: string;
+  short_bio: string;
+  about_me: string;
+  what_you_find: string;
+  little_world_intro: string;
+  current_status: string;
+  favorite_quote: string;
+  badges: string[];
+  interests: string[];
+  favorite_genres: string[];
+  currently_into: CurrentlyIntoItem[];
+  created_at: string;
+  updated_at: string;
+}
+
+export type SocialPlatform =
+  | 'facebook'
+  | 'discord'
+  | 'instagram'
+  | 'threads'
+  | 'x'
+  | 'tiktok'
+  | 'youtube'
+  | 'spotify'
+  | 'website';
+
+export interface SocialLink {
+  id: string;
+  platform: SocialPlatform | string;
+  label: string;
+  description: string;
+  url: string;
+  sort_order: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface MusicTrack {
+  id: string;
+  title: string;
+  artist: string;
+  audio_url: string;
+  storage_path: string | null;
+  cover_url: string | null;
+  cover_storage_path: string | null;
+  duration_seconds: number | null;
+  sort_order: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+

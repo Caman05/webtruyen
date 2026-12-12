@@ -99,10 +99,28 @@
   animation: petalDrift 9s ease-in-out infinite;
 }
 
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-wave-bar {
+  transform-origin: bottom;
+  animation: wavePulse 1.1s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dust-mote {
     animation: none;
     opacity: 0.15;
+  }
+  .audio-wave-bar {
+    animation: none;
+    transform: scaleY(0.65);
   }
   html {
     scroll-behavior: auto;

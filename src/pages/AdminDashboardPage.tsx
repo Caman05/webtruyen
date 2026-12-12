@@ -8,12 +8,14 @@ import {
   FileText,
   Flag,
   LayoutDashboard,
+  Music2,
   Plus,
   RotateCcw,
   ShieldAlert,
   Tags,
   Trash2,
   Upload,
+  UserCircle2,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
@@ -45,9 +47,11 @@ import type {
 import { CoverImage } from '../components/CoverImage';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { AdminChapterEditor } from '../components/admin/AdminChapterEditor';
+import { AdminProfileManager } from '../components/admin/AdminProfileManager';
+import { AdminMusicManager } from '../components/admin/AdminMusicManager';
 import { formatCompactNumber, formatRelativeTime, getBookStatusLabel, slugify } from '../lib/utils';
 
-type AdminTab = 'overview' | 'books' | 'chapters' | 'taxonomy' | 'comments';
+type AdminTab = 'overview' | 'books' | 'chapters' | 'taxonomy' | 'comments' | 'profile' | 'music';
 
 const EMPTY_BOOK_FORM: BookInputPayload = {
   title: '',
@@ -332,6 +336,8 @@ export function AdminDashboardPage() {
               { id: 'chapters', label: 'Chương', icon: FileText },
               { id: 'taxonomy', label: 'Thể loại & Thẻ', icon: Tags },
               { id: 'comments', label: 'Bình luận', icon: Flag },
+              { id: 'profile', label: 'Hồ sơ Website', icon: UserCircle2 },
+              { id: 'music', label: 'Âm nhạc', icon: Music2 },
             ] as const
           ).map((tab) => {
             const Icon = tab.icon;
@@ -996,6 +1002,20 @@ export function AdminDashboardPage() {
               ))
             )}
           </div>
+        </div>
+      )}
+
+      {/* TAB 6: WEBSITE PROFILE & SOCIAL LINKS */}
+      {activeTab === 'profile' && (
+        <div className="mt-8">
+          <AdminProfileManager />
+        </div>
+      )}
+
+      {/* TAB 7: MUSIC LIBRARY (MIDNIGHT RADIO) */}
+      {activeTab === 'music' && (
+        <div className="mt-8">
+          <AdminMusicManager />
         </div>
       )}
 
