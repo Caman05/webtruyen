@@ -43,7 +43,7 @@ function AppShell() {
   const isReadingRoute = location.pathname.startsWith('/read/');
 
   return (
-    <div className={`flex min-h-screen flex-col ${!isReadingRoute && !isCollapsed ? 'pb-24' : ''}`}>
+    <div className={`flex min-h-screen w-full flex-col overflow-x-clip ${!isReadingRoute && !isCollapsed ? 'pb-24' : ''}`}>
       {!isReadingRoute && <SetupNoticeBanner />}
       {!isReadingRoute && <Navbar />}
       <main className="flex-1">

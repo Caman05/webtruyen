@@ -44,14 +44,14 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#F1E8EF]/8 bg-[#100D13]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 w-full overflow-x-hidden border-b border-[#F1E8EF]/8 bg-[#100D13]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-6 sm:px-6 lg:px-8">
           {/* Zone 1: Brand Wordmark */}
           <Link
             to="/"
-            className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-serif text-2xl font-semibold tracking-[0.14em] text-[#F1E8EF] transition-colors hover:text-[#C58BA8]"
+            className="inline-flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5 whitespace-nowrap font-serif text-lg sm:text-2xl font-semibold tracking-[0.08em] sm:tracking-[0.14em] text-[#F1E8EF] transition-colors hover:text-[#C58BA8]"
           >
-            <CrescentMoonMark className="h-5 w-5 text-[#C58BA8]" />
+            <CrescentMoonMark className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-[#C58BA8]" />
             <span>MIDNIGHT</span>
           </Link>
 
@@ -92,39 +92,39 @@ export function Navbar() {
           </nav>
 
           {/* Zone 3: Search & Account Action */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Tìm kiếm truyện"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#A99AAE] transition-colors hover:bg-[#1C1621] hover:text-[#F1E8EF]"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg text-[#A99AAE] transition-colors hover:bg-[#1C1621] hover:text-[#F1E8EF]"
             >
-              <Search className="h-4.5 w-4.5" />
+              <Search className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
             </button>
 
             {user ? (
               <Link
                 to="/account"
-                className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border border-[#C58BA8]/25 bg-[#1C1621] px-3.5 text-sm font-medium text-[#F1E8EF] transition-colors hover:border-[#C58BA8]/50 hover:bg-[#241B2B]"
+                className="inline-flex h-9 sm:h-10 min-w-0 items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-lg border border-[#C58BA8]/25 bg-[#1C1621] px-2.5 py-1.5 sm:px-3.5 text-sm font-medium text-[#F1E8EF] transition-colors hover:border-[#C58BA8]/50 hover:bg-[#241B2B]"
               >
                 {profile?.avatar_url ? (
                   <img
                     src={profile.avatar_url}
                     alt={profile.display_name}
                     referrerPolicy="no-referrer"
-                    className="h-5 w-5 rounded-full object-cover"
+                    className="h-5 w-5 shrink-0 rounded-full object-cover"
                   />
                 ) : (
-                  <User className="h-4 w-4 text-[#C58BA8]" aria-hidden="true" />
+                  <User className="h-4 w-4 shrink-0 text-[#C58BA8]" aria-hidden="true" />
                 )}
-                <span className="max-w-[120px] truncate">
+                <span className="max-w-[72px] sm:max-w-[120px] truncate">
                   {profile?.display_name || 'Hồ sơ'}
                 </span>
               </Link>
             ) : (
               <Link
                 to="/auth"
-                className="inline-flex h-10 items-center whitespace-nowrap rounded-lg bg-[#C58BA8] px-4 text-sm font-medium text-[#100D13] transition-colors hover:bg-[#D49EB9]"
+                className="inline-flex h-9 sm:h-10 shrink-0 items-center whitespace-nowrap rounded-lg bg-[#C58BA8] px-3 py-1.5 sm:px-4 text-sm font-medium text-[#100D13] transition-colors hover:bg-[#D49EB9]"
               >
                 Đăng nhập
               </Link>
@@ -135,7 +135,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
               aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#F1E8EF] hover:bg-[#1C1621] lg:hidden"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg text-[#F1E8EF] hover:bg-[#1C1621] lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

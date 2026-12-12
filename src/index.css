@@ -21,6 +21,8 @@
     color: #F1E8EF;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -31,6 +33,7 @@
       radial-gradient(ellipse 60% 40% at 90% 25%, rgba(197, 139, 168, 0.06), transparent 70%);
     color: #F1E8EF;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-editorial {
