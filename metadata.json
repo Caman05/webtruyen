@@ -1,0 +1,6 @@
+{
+  "name": "MIDNIGHT — Personal Fiction Library",
+  "description": "Thư viện tiểu thuyết cá nhân phong cách Dark Coquette × Midnight Romance × Gothic Literature với hệ thống đọc truyện, tủ sách, bình luận và quản trị dành riêng cho chủ sở hữu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

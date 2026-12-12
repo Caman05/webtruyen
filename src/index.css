@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+
+  --color-midnight-bg: #100D13;
+  --color-midnight-bg-alt: #151019;
+  --color-midnight-surface: #1C1621;
+  --color-midnight-surface-elevated: #241B2B;
+  --color-dusty-pink: #C58BA8;
+  --color-mauve: #9876AC;
+  --color-deep-plum: #684568;
+  --color-ivory-text: #F1E8EF;
+  --color-muted-text: #A99AAE;
+}
+
+@layer base {
+  html {
+    background-color: #100D13;
+    color: #F1E8EF;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #100D13;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(104, 69, 104, 0.22), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 90% 25%, rgba(197, 139, 168, 0.06), transparent 70%);
+    color: #F1E8EF;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  /* Subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #100D13;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2D2235;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #684568;
+  }
+}
+
+/* Delicate film-paper grain overlay for atmospheric depth */
+.midnight-grain {
+  background-image: radial-gradient(rgba(241, 232, 239, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Fine Gothic lace hairline border utility */
+.lace-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(197, 139, 168, 0.18) 25%,
+    rgba(197, 139, 168, 0.42) 50%,
+    rgba(197, 139, 168, 0.18) 75%,
+    transparent 100%
+  );
+}
+
+/* Subtle candlelight aura */
+.candle-glow {
+  box-shadow: 0 20px 60px -24px rgba(104, 69, 104, 0.42);
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  80% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translateY(48px) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+.dust-mote {
+  animation: petalDrift 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dust-mote {
+    animation: none;
+    opacity: 0.15;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
