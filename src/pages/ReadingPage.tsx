@@ -30,7 +30,6 @@ import type {
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { CommentSection } from '../components/CommentSection';
-import { estimateReadMinutes } from '../lib/utils';
 
 const SETTINGS_STORAGE_KEY = 'midnight_reader_ui_prefs_v1';
 
@@ -569,21 +568,17 @@ export function ReadingPage() {
       </header>
 
       {/* Distraction-Free Reading Column */}
-      <main className="mx-auto max-w-[70ch] px-5 py-12 sm:px-8 sm:py-16">
-        <header className={`border-b pb-8 text-center ${theme.border}`}>
+      <main className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
+        <header className={`w-full border-b pb-8 text-center ${theme.border}`}>
           <Link
             to={`/book/${book.slug}`}
-            className={`text-xs tracking-[0.18em] transition-opacity hover:opacity-100 opacity-85 ${theme.accent}`}
+            className={`block w-full text-xs tracking-[0.18em] opacity-85 transition-opacity hover:opacity-100 ${theme.accent}`}
           >
             {book.title}
           </Link>
-          <h1 className="mt-3 font-serif text-3xl font-medium leading-tight sm:text-4xl">
+          <h1 className="mt-3 w-full max-w-none font-serif text-3xl font-medium leading-snug text-wrap sm:text-4xl">
             {chapter.title}
           </h1>
-          <p className={`mt-3 text-xs tabular-nums ${theme.muted}`}>
-            {book.author_name} · {chapter.word_count.toLocaleString('vi-VN')} chữ ·{' '}
-            {estimateReadMinutes(chapter.word_count)} phút đọc · Tiến độ {Math.round(progress)}%
-          </p>
         </header>
 
         <article
